@@ -30,8 +30,11 @@ wp-config.php
 
 # --- Themes (only the child theme is tracked; Woodmart parent + WP default themes excluded) ---
 /wp-content/themes/*
+!/wp-content/themes/skiff/
+!/wp-content/themes/skiff/**
 !/wp-content/themes/woodmart-child/
 !/wp-content/themes/woodmart-child/**
+/wp-content/themes/skiff/*.csv
 
 # --- Theme build artifacts (if a build step is added later) ---
 /wp-content/themes/woodmart-child/node_modules/
@@ -86,3 +89,6 @@ $RECYCLE.BIN/
 *.swp
 *.swo
 *~
+
+# Temporary build files from the theme migration
+/.theme-build/

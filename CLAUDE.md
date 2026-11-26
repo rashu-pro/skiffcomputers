@@ -9,10 +9,14 @@
 ## Project Overview
 
 WooCommerce storefront for Skiff Computers, a computer/electronics retailer in Chattogram, Bangladesh.
-Built on the premium **Woodmart** theme via a custom child theme (`woodmart-child`). Product catalog,
-cart, and checkout run on WooCommerce; layouts use Elementor and Woodmart's own header/shop builder.
 Inventory and orders are kept in sync with the in-store POS system through a custom in-house plugin,
 `skifftech-pos-sync-for-woocommerce`.
+
+**Theme migration (Nov 2026):** the site is moving from Woodmart (`woodmart` + `woodmart-child`) to
+**Storefront + the `skiff` child theme**. `skiff` was forked from the Yourah theme
+(`C:\laragon\www\yourah`, `storefront-child`) and restyled to the redesign in
+`designs/skiff-redesign/` (index / category / product). Until it is switched live, `woodmart-child`
+stays in the repo as the legacy theme. See "Switching to the skiff theme" below.
 
 ---
 
@@ -21,91 +25,93 @@ Inventory and orders are kept in sync with the in-store POS system through a cus
 | Layer              | Tool                                                        |
 | ------------------ | ------------------------------------------------------------ |
 | CMS                | WordPress                                                     |
-| E-commerce         | WooCommerce                                                   |
-| Theme              | Woodmart (premium, purchased) + `woodmart-child` (custom)     |
-| Page Builder       | Elementor + Woodmart native header/shop builder + Slider Revolution |
+| E-commerce         | WooCommerce (classic `[woocommerce_cart]` / `[woocommerce_checkout]` pages) |
+| Theme              | Storefront (parent, free) + `skiff` (custom child theme)      |
+| Legacy theme       | Woodmart + `woodmart-child` (until the switch)                |
 | Forms              | Contact Form 7 (+ Contact Form CFDB7 for submission storage)  |
 | Email Delivery     | WP Mail SMTP                                                  |
-| Newsletter         | Mailchimp for WP                                              |
+| Newsletter         | Mailchimp for WP (form shown in the footer strip)             |
 | SEO                | Yoast SEO (`wordpress-seo`)                                   |
 | Caching            | WP Super Cache                                                |
-| Security / Audit   | WP Security Audit Log, Akismet                                |
-| Backups / Migration| All-in-One WP Migration (+ Pro)                               |
-| DB Maintenance     | Advanced Database Cleaner                                     |
-| SVG Uploads        | Safe SVG                                                      |
 | Custom Plugin      | `skifftech-pos-sync-for-woocommerce` (POS ↔ WooCommerce sync) |
-| CSS Preprocessor   | SCSS, compiled manually to `style.css` (no build tool configured) |
+| Build              | None — plain PHP / CSS / vanilla JS (no Sass, no npm)        |
 | Local Dev          | Laragon                                                       |
 
 ---
 
-## Project Structure
+## Project Structure (`skiff` theme)
 
 ```
-wp-content/themes/woodmart-child/
-├── style.css              # Compiled CSS — do not edit directly, edit SCSS sources
-├── style.css.map
-├── functions.php           # Enqueues + WooCommerce hook customizations
-├── quick-view.php          # Overrides Woodmart's quick-view template
-├── assets/sass/            # SCSS source files
-├── js/                     # JavaScript source files
-├── inc/                    # Custom includes (auto-loaded, see inc/_include.php)
-│   └── stock-update-csv.php  # Admin tool: bulk update product stock/price from CSV
-└── woocommerce/            # Template overrides (copied from WooCommerce core/Woodmart)
-
-wp-content/plugins/skifftech-pos-sync-for-woocommerce/
-└── ...                     # Custom plugin (tracked in git) — see its own readme.md
-```
-
----
-
-## Build Commands
-
-There is no automated build pipeline (no `package.json`/gulpfile in the child theme). SCSS is compiled
-manually and the compiled output (`style.css`, `style.css.map`) is committed directly. Common ways to compile:
-
-| Approach                         | Command / Tool                                          |
-| --------------------------------- | -------------------------------------------------------- |
-| Dart Sass CLI                    | `sass assets/sass/style.scss style.css --style=compressed` |
-| VS Code "Live Sass Compiler" ext | Watches `assets/sass/` and writes `style.css` on save    |
-
-Run from `wp-content/themes/woodmart-child/`.
-
-For the POS-sync plugin, install PHP dependencies with:
-```
-cd wp-content/plugins/skifftech-pos-sync-for-woocommerce
-composer install --no-dev
+wp-content/themes/skiff/
+├── style.css              Theme header, :root tokens, all CSS (Yourah base + "SKIFF DESIGN LAYER" + 11.11 section)
+├── functions.php          Requires for /inc modules + all enqueues (storefront_child_enqueue_styles)
+├── header.php / footer.php  Site chrome (replaces Storefront's)
+├── assets/images/         logo.png, logo-dark.png, icon.svg, hero/ (default slider banners)
+├── assets/js/             One vanilla-JS file per feature (home, shop, single-product, cart, checkout, …)
+├── inc/                   One PHP module per feature (header, home, product-card, shop-archive, single-product,
+│                          cart, checkout, delivery, account, auth, emails, contact, live-search, …)
+├── inc/admin-tools/       Ported from woodmart-child: stock/price CSV update, CSV import, missing products,
+│                          price mismatches, products without image
+├── inc/offer-1111/        11.11 Mega Sale campaign (ported from woodmart-child)
+├── page-templates/        template-offer-1111.php (path kept so existing pages keep their template)
+├── template-pages/        Homepage, contact, auth, legal page templates
+├── template-parts/        home/, header/, footer/, product/card.php, shop/, single-product/, cart/, checkout/, account/
+└── woocommerce/           Template overrides (archive, single product, cart, checkout, my account, emails)
 ```
 
 ---
 
-## Key Conventions
+## Key Conventions (`skiff` theme — same rules as the Yourah theme)
 
-- Edit SCSS in `assets/sass/` — never edit `style.css` directly
-- WooCommerce template overrides live in `woodmart-child/woocommerce/` — mirror the exact WooCommerce/Woodmart
-  path when adding a new override so WordPress's template hierarchy picks it up
-- Stock/price CSV imports (`skiff-product-stock*.csv`) are runtime business data — not committed, see `.gitignore`
-- Do NOT edit WordPress core files, the Woodmart parent theme, or any third-party plugin files
-- POS-sync plugin changes are documented in its own `readme.md` and `API-INTEGRATION.md` — check those first
+- **One feature = one module** in `inc/<feature>.php`, required from `functions.php` with a short docblock.
+- **Prefixes:** PHP `skiff_`, CSS classes `sk-` (BEM-ish: `sk-card__title`, `sk-card--out`), JS globals `skiff…`,
+  text domain `skiff`. Bootstrap functions keep `storefront_child_`.
+- **CSS:** use the `:root` tokens (`--red`, `--red-dark`, `--red-tint`, `--charcoal`, `--cream`, `--border`,
+  `--font-ui`, `--font-display`, …) — no hard-coded colours in new rules. Skiff-specific rules go in the
+  "SKIFF DESIGN LAYER" section at the end of `style.css`. Mobile breakpoint: 820px.
+- **Button rule:** red = purchase actions (Buy Now, search); black / outline = everything else.
+- **Icons:** Material Symbols via `skiff_icon( 'name' )`. A new icon name must be added to
+  `SKIFF_ICON_NAMES` in `inc/fonts.php` or it renders as text.
+- **Fonts:** Inter (body/UI) + Space Grotesk (headings), Google Fonts.
+- **WooCommerce:** prefer hooks/filters; overrides copied with their `@version` header. Cart and Checkout must be
+  the classic shortcode pages (the theme's templates don't style the Blocks versions).
+- **Security:** escape output, sanitize input, nonces on AJAX, `ABSPATH` guard in every PHP file.
+- Do NOT edit WordPress core, Storefront, Woodmart or third-party plugins.
+- Stock/price CSV imports (`skiff-product-stock*.csv`) are runtime business data — not committed.
 
-### WooCommerce Hooks in Use (child theme)
+### Where the content comes from (Customizer)
 
-```php
-// Adds a "KEY FEATURES" heading before the product short description
-add_filter( 'woocommerce_short_description', 'woo_add_text_before_excerpt_single_product', 20, 1 );
-```
-
-Several POS inventory-check hooks (`woocommerce_add_to_cart_validation`, AJAX handlers) exist in
-`functions.php` but are currently **commented out / disabled** — real-time POS stock is instead kept in
-sync via the `skifftech-pos-sync-for-woocommerce` plugin's REST API rather than a live per-request check.
+- **Skiff Header & Footer:** announcement bar (empty = hidden), Offers / PC Builder links, newsletter
+  (Mailchimp for WP form ID), footer text, social links.
+- **Skiff Homepage:** H1, hero slides (1600×550; empty = theme banners), side banners, Featured Products tabs.
+- **Skiff Contact:** phone, WhatsApp, email, address, hours. **Skiff Delivery:** Inside / Outside Chattogram fees.
+- Product key features = the bullet list in the product's short description. Product edit screen has a
+  **Warranty** field. Brand comes from WooCommerce Brands (`product_brand`) or a `Brand` attribute.
 
 ---
+
+## Switching to the skiff theme (checklist)
+
+1. Appearance → Themes → activate **Skiff** (Storefront must be installed — it is in `wp-content/themes/storefront`).
+2. Settings → Reading → a static front page. The theme's `front-page.php` always renders the Skiff Homepage
+   for it (the page's own template/content — e.g. old Elementor content — is ignored).
+3. Cart / Checkout pages → content `[woocommerce_cart]` / `[woocommerce_checkout]` (not blocks).
+4. Contact page → template "Skiff Contact Page". Login / Register pages are created on first admin load.
+5. Customizer: logo (or keep the theme's), hero slides, contact details, newsletter form ID, Offers link.
+6. Appearance → Menus: assign **Primary** (category bar, keep ≤ ~12 items), **Footer Shop**, **Footer Help**.
+7. Shipping zones: "Inside Chattogram" (BD-10) and the rest of Bangladesh; keep fees in step with Skiff Delivery.
+8. Re-save permalinks; clear WP Super Cache. Check the 11.11 page still uses its template.
+9. Remove Elementor/Woodmart shortcodes left in page content (old homepage content is not shown by the new template).
 
 ## Pages
 
 | Page | Template | Status |
 | ---- | -------- | ------ |
-| 11.11 Mega Sale (`/11-11`) | `page-templates/template-offer-1111.php` ("11.11 Offer") — logic in `inc/offer-1111.php`, CSV/WP-CLI helper in `inc/offer-1111-import.php`, settings under WooCommerce → 11.11 Campaign, CSS in `style.css` (no SCSS) | Built, campaign 11 Nov – 11 Dec 2026 |
+| 11.11 Mega Sale (`/11-11`) | `page-templates/template-offer-1111.php` ("11.11 Offer") — logic in `inc/offer-1111/offer-1111.php`, CSV/WP-CLI helper in `inc/offer-1111/offer-1111-import.php`, settings under WooCommerce → 11.11 Campaign, CSS at the end of `style.css` | Built, campaign 11 Nov – 11 Dec 2026 (ported to `skiff`) |
+| Homepage | `template-pages/template-home.php` ("Skiff Homepage") — hero + side banners, trust strip, Featured Categories, Featured Products tabs | Built (`skiff`) |
+| Shop / category / search | `woocommerce/archive-product.php` + `template-parts/shop/*` — filters: category, availability (in stock / on sale), price | Built (`skiff`) |
+| Product page | `woocommerce/content-single-product.php` + `template-parts/single-product/*` | Built (`skiff`) |
+| Cart / Checkout / Account / Emails | From the Yourah theme, re-branded (no Skiff designs yet) | Phase 2: design review |
 
 _(Add pages here as they are built)_
 
@@ -113,8 +119,9 @@ _(Add pages here as they are built)_
 
 ## Design System
 
-See [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md) — color tokens are extracted from
-`assets/sass/_variable.scss` and the compiled header styles in `style.css`.
+Redesign reference: `designs/skiff-redesign/` (README has the tokens). Brand: red `#c4252b`, black `#111`,
+light greys; logo in `wp-content/themes/skiff/assets/images/`. The older Woodmart tokens are in
+[`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
 
 ---
 
@@ -122,4 +129,4 @@ See [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md) — color tokens are extrac
 
 - No direct edits to WordPress core files
 - No edits to the Woodmart parent theme or any third-party plugin files
-- No inline styles — use SCSS in `assets/sass/`
+- No inline styles — CSS goes in the theme's `style.css`
