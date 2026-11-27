@@ -26,19 +26,16 @@ wp-config.php
 # Runtime CSV data dumps produced by the stock-sync feature — not source
 /wp-content/plugins/skifftech-pos-sync-for-woocommerce/*.csv
 /wp-content/plugins/skifftech-pos-sync-for-woocommerce.zip
-/wp-content/themes/woodmart-child/*.csv
 
-# --- Themes (only the child theme is tracked; Woodmart parent + WP default themes excluded) ---
+# --- Themes (only the skiff child theme is tracked; Storefront parent + WP default themes excluded) ---
 /wp-content/themes/*
 !/wp-content/themes/skiff/
 !/wp-content/themes/skiff/**
-!/wp-content/themes/woodmart-child/
-!/wp-content/themes/woodmart-child/**
 /wp-content/themes/skiff/*.csv
 
 # --- Theme build artifacts (if a build step is added later) ---
-/wp-content/themes/woodmart-child/node_modules/
-/wp-content/themes/woodmart-child/vendor/
+/wp-content/themes/skiff/node_modules/
+/wp-content/themes/skiff/vendor/
 
 # --- WordPress runtime (regenerated / large / sensitive) ---
 wp-content/uploads/
@@ -55,7 +52,7 @@ wp-content/backup-db/
 wp-content/backups/
 wp-content/et-cache/
 wp-content/litespeed/
-wp-content/wf-logs/
+wp-content/wflogs/
 wp-content/blogs.dir/
 wp-content/debug.log
 wp-content/debug-log.php

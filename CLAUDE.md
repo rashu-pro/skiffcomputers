@@ -15,8 +15,9 @@ Inventory and orders are kept in sync with the in-store POS system through a cus
 **Theme migration (Nov 2026):** the site is moving from Woodmart (`woodmart` + `woodmart-child`) to
 **Storefront + the `skiff` child theme**. `skiff` was forked from the Yourah theme
 (`C:\laragon\www\yourah`, `storefront-child`) and restyled to the redesign in
-`designs/skiff-redesign/` (index / category / product). Until it is switched live, `woodmart-child`
-stays in the repo as the legacy theme. See "Switching to the skiff theme" below.
+`designs/skiff-redesign/` (index / category / product). Its admin tools and the 11.11 campaign were
+ported into `skiff`, and `woodmart-child` has been removed from the repo (it is in git history before
+commit `753307a` if anything needs to be looked up). See "Switching to the skiff theme" below.
 
 ---
 
@@ -27,7 +28,7 @@ stays in the repo as the legacy theme. See "Switching to the skiff theme" below.
 | CMS                | WordPress                                                     |
 | E-commerce         | WooCommerce (classic `[woocommerce_cart]` / `[woocommerce_checkout]` pages) |
 | Theme              | Storefront (parent, free) + `skiff` (custom child theme)      |
-| Legacy theme       | Woodmart + `woodmart-child` (until the switch)                |
+| Legacy theme       | Woodmart + `woodmart-child` — removed from the repo; still live until the switch |
 | Forms              | Contact Form 7 (+ Contact Form CFDB7 for submission storage)  |
 | Email Delivery     | WP Mail SMTP                                                  |
 | Newsletter         | Mailchimp for WP (form shown in the footer strip)             |
@@ -90,6 +91,8 @@ wp-content/themes/skiff/
 - **WooCommerce → Shop Filters:** which product attributes (Products → Attributes) appear as sidebar
   filters on listings, their order and which start expanded. A block only shows when the listing's
   products have values for it (`inc/shop-attribute-filters.php`; URLs `?filter_brand=hp,dell`).
+  Laptop attributes (Processor Type/Model, Generation, RAM, Storage) are seeded by
+  `wp eval-file scripts/create-laptop-attributes.php` (safe to re-run).
 - Product key features = the bullet list in the product's short description. Product edit screen has a
   **Warranty** field. Brand comes from WooCommerce Brands (`product_brand`) or a `Brand` attribute.
 
