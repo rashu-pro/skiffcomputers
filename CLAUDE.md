@@ -67,8 +67,10 @@ wp-content/themes/skiff/
 - **Prefixes:** PHP `skiff_`, CSS classes `sk-` (BEM-ish: `sk-card__title`, `sk-card--out`), JS globals `skiff…`,
   text domain `skiff`. Bootstrap functions keep `storefront_child_`.
 - **CSS:** use the `:root` tokens (`--red`, `--red-dark`, `--red-tint`, `--charcoal`, `--cream`, `--border`,
-  `--font-ui`, `--font-display`, …) — no hard-coded colours in new rules. Skiff-specific rules go in the
-  "SKIFF DESIGN LAYER" section at the end of `style.css`. Mobile breakpoint: 820px.
+  `--font-ui`, `--font-display`, …) — no hard-coded colours in new rules. **One rule per selector:** to
+  change a component, edit its existing rule (search `style.css` for the selector) instead of adding an
+  override further down. New components go in the "SKIFF DESIGN LAYER" section at the end of
+  `style.css`. Mobile breakpoint: 820px.
 - **Button rule:** red = purchase actions (Buy Now, search); black / outline = everything else.
 - **Icons:** Material Symbols via `skiff_icon( 'name' )`. A new icon name must be added to
   `SKIFF_ICON_NAMES` in `inc/fonts.php` or it renders as text.
@@ -85,6 +87,9 @@ wp-content/themes/skiff/
   (Mailchimp for WP form ID), footer text, social links.
 - **Skiff Homepage:** H1, hero slides (1600×550; empty = theme banners), side banners, Featured Products tabs.
 - **Skiff Contact:** phone, WhatsApp, email, address, hours. **Skiff Delivery:** Inside / Outside Chattogram fees.
+- **WooCommerce → Shop Filters:** which product attributes (Products → Attributes) appear as sidebar
+  filters on listings, their order and which start expanded. A block only shows when the listing's
+  products have values for it (`inc/shop-attribute-filters.php`; URLs `?filter_brand=hp,dell`).
 - Product key features = the bullet list in the product's short description. Product edit screen has a
   **Warranty** field. Brand comes from WooCommerce Brands (`product_brand`) or a `Brand` attribute.
 
@@ -109,7 +114,7 @@ wp-content/themes/skiff/
 | ---- | -------- | ------ |
 | 11.11 Mega Sale (`/11-11`) | `page-templates/template-offer-1111.php` ("11.11 Offer") — logic in `inc/offer-1111/offer-1111.php`, CSV/WP-CLI helper in `inc/offer-1111/offer-1111-import.php`, settings under WooCommerce → 11.11 Campaign, CSS at the end of `style.css` | Built, campaign 11 Nov – 11 Dec 2026 (ported to `skiff`) |
 | Homepage | `template-pages/template-home.php` ("Skiff Homepage") — hero + side banners, trust strip, Featured Categories, Featured Products tabs | Built (`skiff`) |
-| Shop / category / search | `woocommerce/archive-product.php` + `template-parts/shop/*` — filters: category, availability (in stock / on sale), price | Built (`skiff`) |
+| Shop / category / search | `woocommerce/archive-product.php` + `template-parts/shop/*` — subcategory chips under the title; filters: category, availability (in stock / on sale), price, product attributes (WooCommerce → Shop Filters) | Built (`skiff`) |
 | Product page | `woocommerce/content-single-product.php` + `template-parts/single-product/*` | Built (`skiff`) |
 | Cart / Checkout / Account / Emails | From the Yourah theme, re-branded (no Skiff designs yet) | Phase 2: design review |
 

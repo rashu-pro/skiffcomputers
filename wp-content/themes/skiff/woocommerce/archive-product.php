@@ -43,8 +43,9 @@ $skiff_paging = skiff_shop_paging();
 			'template-parts/shop/title',
 			null,
 			array(
-				'title' => $skiff_mode['title'],
-				'intro' => 'none' === $skiff_empty ? '' : $skiff_mode['intro'],
+				'title'   => $skiff_mode['title'],
+				'intro'   => 'none' === $skiff_empty ? '' : $skiff_mode['intro'],
+				'subcats' => skiff_shop_subcategories(),
 			)
 		);
 		?>

@@ -453,6 +453,14 @@ function skiff_get_menu_links( $location ) {
 	$links       = array();
 	$i           = 0;
 
+	// Sub-items by parent ID, for the category bar dropdowns.
+	$by_parent = array();
+	foreach ( $items as $item ) {
+		if ( (int) $item->menu_item_parent ) {
+			$by_parent[ (int) $item->menu_item_parent ][] = $item;
+		}
+	}
+
 	foreach ( $items as $item ) {
 		if ( (int) $item->menu_item_parent ) {
 			continue;
@@ -475,15 +483,39 @@ function skiff_get_menu_links( $location ) {
 		}
 
 		$links[] = array(
-			'title'  => $item->title,
-			'url'    => $item->url,
-			'active' => $active,
-			'icon'   => skiff_get_category_icon( $slug ),
-			'tone'   => 0 === $i % 2 ? 'peach' : 'blush',
+			'title'    => $item->title,
+			'url'      => $item->url,
+			'active'   => $active,
+			'icon'     => skiff_get_category_icon( $slug ),
+			'tone'     => 0 === $i % 2 ? 'peach' : 'blush',
+			'children' => skiff_get_menu_children( (int) $item->ID, $by_parent ),
 		);
 		++$i;
 	}
 	return $links;
+}
+
+/**
+ * Nested sub-items of a menu item (title, url, children), for the category bar dropdowns.
+ *
+ * @param int                       $parent_id Menu item ID.
+ * @param array<int,WP_Post[]>      $by_parent Menu items grouped by parent ID.
+ * @param int                       $depth     Current depth (stops at 3 levels below the bar).
+ * @return array<int,array{title:string,url:string,children:array}>
+ */
+function skiff_get_menu_children( $parent_id, array $by_parent, $depth = 1 ) {
+	if ( empty( $by_parent[ $parent_id ] ) || $depth > 3 ) {
+		return array();
+	}
+	$children = array();
+	foreach ( $by_parent[ $parent_id ] as $item ) {
+		$children[] = array(
+			'title'    => $item->title,
+			'url'      => $item->url,
+			'children' => skiff_get_menu_children( (int) $item->ID, $by_parent, $depth + 1 ),
+		);
+	}
+	return $children;
 }
 
 /**

@@ -6,6 +6,8 @@
  *   min_price / max_price  WooCommerce price filter
  *   orderby                popularity|date|price|price-desc|rating (+ store default)
  *   on_sale=1              on-sale products (inc/shop-filters.php)
+ *   in_stock=1             in-stock products (inc/shop-filters.php)
+ *   filter_<attr>=a,b      attribute values, OR'd per attribute (inc/shop-attribute-filters.php)
  *   s + post_type=product  product search
  * On the plain shop page, ?on_sale=1, ?orderby=date and ?orderby=popularity act as the
  * Flash Deals, New Arrivals and Best Sellers collections (titles via woocommerce_page_title).
@@ -201,6 +203,10 @@ function skiff_listing_url( array $set = array(), array $unset = array(), $base 
 		'on_sale'   => $params['on_sale'] ? '1' : null,
 		'in_stock'  => $params['in_stock'] ? '1' : null,
 	);
+	// Attribute filters (inc/shop-attribute-filters.php): filter_brand=hp,dell.
+	foreach ( skiff_shop_chosen_attrs() as $taxonomy => $slugs ) {
+		$query[ skiff_attr_filter_param( $taxonomy ) ] = implode( ',', $slugs );
+	}
 	foreach ( $set as $key => $value ) {
 		$query[ $key ] = $value;
 	}
@@ -379,6 +385,48 @@ function skiff_shop_category_options() {
 }
 
 /**
+ * Subcategory chips under the title of a product category page: the current category's direct
+ * children that have products (themselves or further down), in menu order. Empty elsewhere and
+ * on categories without children.
+ *
+ * @return array<int,array{name:string,url:string}>
+ */
+function skiff_shop_subcategories() {
+	if ( ! is_product_category() ) {
+		return array();
+	}
+	$current = get_queried_object();
+	if ( ! $current instanceof WP_Term ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => (int) $current->term_id,
+			'hide_empty' => true, // Keeps children whose products sit in a sub-subcategory.
+			'orderby'    => 'menu_order',
+			'order'      => 'ASC',
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	$items = array();
+	foreach ( $terms as $term ) {
+		$link = get_term_link( $term );
+		if ( ! is_wp_error( $link ) ) {
+			$items[] = array(
+				'name' => $term->name,
+				'url'  => $link,
+			);
+		}
+	}
+	return (array) apply_filters( 'skiff_shop_subcategories', $items, $current );
+}
+
+/**
  * Price presets from the design: label, min, max (null = open-ended).
  *
  * @return array<int,array{label:string,url:string,on:bool}>
@@ -452,6 +500,16 @@ function skiff_shop_active_chips() {
 			'url'   => skiff_listing_url( array(), array( 'in_stock' ) ),
 		);
 	}
+	// One chip per chosen attribute value ("HP"); × removes just that value.
+	foreach ( skiff_shop_chosen_attrs() as $taxonomy => $slugs ) {
+		foreach ( $slugs as $slug ) {
+			$term    = get_term_by( 'slug', $slug, $taxonomy );
+			$chips[] = array(
+				'label' => $term ? $term->name : $slug,
+				'url'   => skiff_attr_filter_url( $taxonomy, array_values( array_diff( $slugs, array( $slug ) ) ) ),
+			);
+		}
+	}
 	return (array) apply_filters( 'skiff_shop_active_chips', $chips );
 }
 
@@ -461,7 +519,11 @@ function skiff_shop_active_chips() {
  * @return string
  */
 function skiff_shop_clear_url() {
-	return skiff_listing_url( array(), array( 'min_price', 'max_price', 'on_sale', 'in_stock' ) );
+	$unset = array( 'min_price', 'max_price', 'on_sale', 'in_stock' );
+	foreach ( array_keys( skiff_shop_chosen_attrs() ) as $taxonomy ) {
+		$unset[] = skiff_attr_filter_param( $taxonomy );
+	}
+	return skiff_listing_url( array(), $unset );
 }
 
 /**
@@ -541,7 +603,7 @@ function skiff_shop_showing_text( $first, $last, $total ) {
  */
 function skiff_shop_has_filters() {
 	$params = skiff_shop_params();
-	return null !== $params['min_price'] || null !== $params['max_price'] || $params['on_sale'] || $params['in_stock'];
+	return null !== $params['min_price'] || null !== $params['max_price'] || $params['on_sale'] || $params['in_stock'] || (bool) skiff_shop_chosen_attrs();
 }
 
 /**

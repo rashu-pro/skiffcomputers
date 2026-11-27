@@ -74,6 +74,12 @@ require_once get_stylesheet_directory() . '/inc/shop-filters.php';
 require_once get_stylesheet_directory() . '/inc/shop-archive.php';
 
 /**
+ * Attribute filters on the listings (?filter_brand=hp,dell — WooCommerce layered nav, values OR'd)
+ * with counts, plus WooCommerce → Shop Filters (which attributes show, order, expanded).
+ */
+require_once get_stylesheet_directory() . '/inc/shop-attribute-filters.php';
+
+/**
  * Live search: product dropdown under the header search (wc-ajax=skiff_search: cached title/SKU
  * matches + categories) and window.skiffSearch for assets/js/live-search.js.
  */
