@@ -32,7 +32,7 @@ $count = skiff_get_cart_count();
 	<div class="sk-minicart__empty">
 		<span class="sk-minicart__empty-ic"><img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/icon.svg' ); ?>" width="100" height="116" alt=""></span>
 		<span class="sk-display-sm"><?php esc_html_e( 'Your cart is empty', 'skiff' ); ?></span>
-		<p class="sk-serif"><?php esc_html_e( 'Your cart is empty — let’s find something great.', 'skiff' ); ?></p>
+		<p class="sk-serif"><?php esc_html_e( 'Browse our latest computer accessories, components and gadgets — 100% branded, quality guaranteed.', 'skiff' ); ?></p>
 		<a class="sk-btn sk-btn--dark" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Continue Shopping', 'skiff' ); ?></a>
 	</div>
 <?php else : ?>

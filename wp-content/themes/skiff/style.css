@@ -344,7 +344,7 @@ body,
   transition: border-color 0.2s;
 }
 .sk-search:focus-within {
-  border-color: var(--secondary);
+  border-color: #7c7474;
 }
 .sk-search input[type="search"],
 .sk-search input[type="search"]:focus {
@@ -376,7 +376,7 @@ body,
   height: 36px;
   border-radius: var(--radius-pill);
   border: none;
-  background: var(--red);
+  background: transparent;
   color: var(--cream);
   display: flex;
   align-items: center;
@@ -387,10 +387,10 @@ body,
   font-weight: 400;
 }
 .sk-search button .sk-ms {
-  font-size: 20px;
+  font-size: 26px;
 }
 .sk-search button:hover {
-  background: var(--red-dark);
+  /* background: var(--red-dark); */
   color: var(--cream);
   border: none;
 }
@@ -401,7 +401,7 @@ body,
   margin: 0 auto;
   gap: 10px;
   border-radius: var(--radius-sm);
-  background: var(--cream);
+  /* background: var(--cream); */
   height: 48px;
   padding: 0 0 0 16px;
 }
@@ -420,7 +420,7 @@ body,
   padding: 0 20px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 14px;
-  color: var(--white);
+  color: #7c7474;
 }
 
 .sk-announce {
@@ -662,7 +662,7 @@ body,
   align-items: center;
   justify-content: space-between;
   padding: 14px 12px 14px 20px;
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid #11111114;
   flex: none;
 }
 .sk-panel__logo {
@@ -8119,19 +8119,38 @@ details.sk-legal__toc .sk-legal__toc-list {
     font-size: 12px;
   }
   .sk-trust {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * 8px) / 2.3);
     gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .sk-trust::-webkit-scrollbar {
+    display: none;
   }
   .sk-trust__item {
-    padding: 12px;
-    gap: 10px;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-align: center;
+    padding: 10px 4px;
+    gap: 6px;
+    scroll-snap-align: start;
   }
   .sk-trust__ic {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
+  }
+  .sk-trust__ic .sk-ms {
+    font-size: 20px;
   }
   .sk-trust__item b {
-    font-size: 13px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .sk-trust__s {
+    display: none;
   }
 }
 

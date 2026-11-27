@@ -563,7 +563,20 @@ function skiff_find_page_url( array $slugs ) {
  */
 function skiff_get_footer_fallback_links( $location ) {
 	if ( 'footer_shop' === $location ) {
-		return skiff_get_category_links();
+		// Popular Categories: the top-level categories with the most products.
+		$links = array_filter(
+			skiff_get_category_links(),
+			static function ( $link ) {
+				return $link['count'] > 0;
+			}
+		);
+		usort(
+			$links,
+			static function ( $a, $b ) {
+				return $b['count'] <=> $a['count'];
+			}
+		);
+		return array_slice( $links, 0, (int) apply_filters( 'skiff_footer_category_limit', 10 ) );
 	}
 
 	if ( 'footer_help' === $location ) {

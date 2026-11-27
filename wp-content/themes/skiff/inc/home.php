@@ -503,7 +503,7 @@ function skiff_home_customize_register( $wp_customize ) {
 		array(
 			'title'       => __( 'Featured Products', 'skiff' ),
 			'panel'       => 'skiff_home',
-			'description' => __( '"All" shows products marked Featured (★ in Products), or the newest products when none are. Each tab shows one category. With no tabs chosen, the four biggest categories are used.', 'skiff' ),
+			'description' => __( '"All" shows products marked Featured (★ in Products) first, then fills up with products from the category tabs (or the newest products when there are no tabs). Each tab shows one category. With no tabs chosen, the four biggest categories are used.', 'skiff' ),
 		)
 	);
 	$choices = array( '' => __( '— None —', 'skiff' ) );
@@ -802,6 +802,32 @@ function skiff_home_get_featured_tabs() {
 			);
 		}
 	}
+	// Top "All" up to the limit with products from the category tabs, taken in turn.
+	$limit = (int) apply_filters( 'skiff_home_featured_limit', 10 );
+	$all   = $tabs[0]['products'];
+	$seen  = array();
+	foreach ( $all as $product ) {
+		$seen[ $product->get_id() ] = true;
+	}
+	$pools = array();
+	foreach ( array_slice( $tabs, 1 ) as $tab ) {
+		$pools[] = $tab['products'];
+	}
+	while ( count( $all ) < $limit && $pools ) {
+		foreach ( array_keys( $pools ) as $i ) {
+			$product = array_shift( $pools[ $i ] );
+			if ( null === $product ) {
+				unset( $pools[ $i ] );
+				continue;
+			}
+			if ( count( $all ) < $limit && ! isset( $seen[ $product->get_id() ] ) ) {
+				$seen[ $product->get_id() ] = true;
+				$all[]                      = $product;
+			}
+		}
+	}
+	$tabs[0]['products'] = $all;
+
 	return empty( $tabs[0]['products'] ) && 1 === count( $tabs ) ? array() : $tabs;
 }
 
