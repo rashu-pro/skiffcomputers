@@ -120,6 +120,7 @@ wp-content/themes/skiff/
 | Shop / category / search | `woocommerce/archive-product.php` + `template-parts/shop/*` — subcategory chips under the title; filters: category, availability (in stock / on sale), price, product attributes (WooCommerce → Shop Filters) | Built (`skiff`) |
 | Product page | `woocommerce/content-single-product.php` + `template-parts/single-product/*` | Built (`skiff`) |
 | Cart / Checkout / Account / Emails | From the Yourah theme, re-branded (no Skiff designs yet) | Phase 2: design review |
+| Privacy Policy (`/privacy-policy`), Terms & Conditions (`/terms-and-conditions`), Return & Refund Policy (`/returns-refunds`), Shipping & Delivery Policy (`/shipping-policy`) | `template-pages/template-legal.php` ("Skiff Legal Page") — text created by `scripts/create-legal-pages.php [privacy terms returns shipping]` (also sets the WP privacy page, WooCommerce terms page and Customizer returns page; overwrites the pages it touches, so don't re-run for a page after editing it in the block editor) | Built (`skiff`) |
 
 _(Add pages here as they are built)_
 
