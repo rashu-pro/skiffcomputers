@@ -1919,7 +1919,7 @@ a.sk-footer__link:hover {
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--border-strong);
   font-family: var(--font-display);
   font-size: 18px;
 }
@@ -3703,7 +3703,7 @@ body.has-tabbar .sk-pdp-bar {
   font-family: var(--font-display);
   font-size: 28px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--border-strong);
 }
 .sk-coupon {
   display: flex;
@@ -4547,7 +4547,7 @@ body.has-tabbar .sk-pdp-bar {
   display: block;
   font-size: 28px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--border-strong);
 }
 .sk-kvs {
   display: grid;
@@ -5983,7 +5983,7 @@ body.has-tabbar .sk-pdp-bar {
 .sk-legal__head {
   margin-top: clamp(16px, 2.2vw, 32px);
   padding-bottom: clamp(18px, 2.2vw, 28px);
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--border-strong);
 }
 .sk-legal__title {
   margin: 0;
@@ -6259,8 +6259,8 @@ details.sk-legal__toc .sk-legal__toc-list {
 /* ==========================================================================
    Contact page
    Markup: template-pages/template-contact.php. Helpers + CF7 form template: inc/contact.php.
-   JS: assets/js/contact.js. No prototype in designs/ — built from the brand book and the
-   legal / checkout patterns (fields match the checkout form).
+   JS: assets/js/contact.js. No prototype in designs/ — follows the skiff-redesign cards
+   (white, 12px radius, Space Grotesk headings); fields match the checkout form.
    ========================================================================== */
 .sk-contact-page .site-content > .col-full {
   max-width: none;
@@ -6288,32 +6288,23 @@ details.sk-legal__toc .sk-legal__toc-list {
   padding-top: clamp(14px, 1.7vw, 24px);
 }
 .sk-contact__head {
-  margin-top: clamp(16px, 2.2vw, 32px);
-}
-.sk-contact__eyebrow {
-  margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--secondary);
+  margin-top: clamp(12px, 1.6vw, 22px);
 }
 .sk-contact__title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(38px, 4.4vw, 60px);
-  line-height: 1.05;
-  letter-spacing: normal;
+  font-weight: 700;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--charcoal);
   clear: none;
 }
 .sk-contact__intro {
-  max-width: 760px;
-  margin-top: 14px;
-  font-family: var(--font-body);
-  font-size: clamp(15px, 1.2vw, 17px);
-  line-height: 1.7;
+  max-width: 680px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--muted-foreground);
 }
 .sk-contact__intro > * {
@@ -6325,45 +6316,45 @@ details.sk-legal__toc .sk-legal__toc-list {
 .sk-contact__reply {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 7px 14px 7px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--blush);
+  gap: 6px;
+  margin: 12px 0 0;
   font-size: 13px;
-  color: var(--charcoal);
+  color: var(--muted-foreground);
 }
 .sk-contact__reply .sk-ms {
   font-size: 18px;
-  color: var(--secondary);
+  color: var(--red);
 }
 
-/* layout: mobile = channels → form → info (DOM order) */
+/* layout: phones = info → form → help (DOM order); desktop = form left, info + help right */
 .sk-contact__body {
   display: grid;
   gap: 16px;
-  padding-top: clamp(20px, 2.8vw, 40px);
+  padding-top: clamp(18px, 2.2vw, 28px);
 }
 @media (min-width: 960px) {
   .sk-contact__body {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 360px;
     grid-template-rows: auto 1fr;
     grid-template-areas:
-      "card channels"
-      "card aside";
-    column-gap: clamp(24px, 3vw, 48px);
+      "card info"
+      "card help";
+    column-gap: 24px;
     align-items: start;
   }
-  .sk-contact__body--no-channels {
-    grid-template-rows: auto;
-    grid-template-areas: "card aside";
+  .sk-contact__body--no-info {
+    grid-template-areas:
+      "card help"
+      "card .";
   }
-
+  .sk-contact__info {
+    grid-area: info;
+  }
   .sk-contact__card {
     grid-area: card;
   }
-  .sk-contact__aside {
-    grid-area: aside;
+  .sk-contact__help {
+    grid-area: help;
   }
 }
 @media (min-width: 1200px) {
@@ -6372,134 +6363,117 @@ details.sk-legal__toc .sk-legal__toc-list {
   }
 }
 
-/* channels — compact tiles on phones, cards from 560px */
+/* side boxes: "Get in touch" + "Quick answers" */
+.sk-contact__info,
+.sk-contact__help {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.sk-contact__box-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+  color: var(--charcoal);
+}
+
+/* channels: call / WhatsApp / email rows */
 .sk-contact__channels {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-  gap: 10px;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
 }
 .sk-channel,
 .sk-channel:visited {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 14px 8px;
+  gap: 12px;
+  padding: 10px 12px 10px 10px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   color: var(--charcoal);
   text-decoration: none;
-  text-align: center;
-  transition:
-    border-color 0.2s,
-    background 0.2s,
-    box-shadow 0.2s;
+  transition: border-color 0.2s;
 }
 .sk-channel:hover {
-  border-color: var(--blush-rose);
+  border-color: var(--charcoal);
   background: var(--card);
   color: var(--charcoal);
-  box-shadow: var(--shadow);
 }
 .sk-channel__ic {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--blush);
-  color: var(--secondary);
+  background: var(--cream);
+  color: var(--charcoal);
   transition:
     background 0.2s,
     color 0.2s;
 }
+.sk-channel__ic .sk-ms {
+  font-size: 20px;
+}
 .sk-channel:hover .sk-channel__ic {
-  background: var(--secondary);
+  background: var(--charcoal);
   color: var(--white);
 }
 .sk-channel__text {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
 }
 .sk-channel__label {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted-foreground);
 }
-.sk-channel__value,
-.sk-channel__note,
+.sk-channel__value {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sk-channel__note {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
 .sk-channel__go {
-  display: none;
+  flex: none;
+  font-size: 20px;
+  color: var(--ink-3);
+  transition:
+    transform 0.2s,
+    color 0.2s;
 }
-@media (min-width: 560px) {
-  .sk-contact__channels {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-  .sk-channel,
-  .sk-channel:visited {
-    flex-direction: row;
-    gap: 14px;
-    padding: 16px 16px 16px 14px;
-    text-align: left;
-  }
-  .sk-channel__text {
-    flex: 1;
-  }
-  .sk-channel__label {
-    font-size: 11.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
-  .sk-channel__value {
-    display: block;
-    font-size: 15px;
-    font-weight: 500;
-    overflow-wrap: anywhere;
-  }
-  .sk-channel__note {
-    display: block;
-    font-size: 12px;
-    color: var(--muted-foreground);
-  }
-  .sk-channel__go {
-    display: inline-block;
-    flex: none;
-    font-size: 20px;
-    color: var(--ink-3);
-    transition:
-      transform 0.2s,
-      color 0.2s;
-  }
-  .sk-channel:hover .sk-channel__go {
-    color: var(--secondary);
-    transform: translateX(2px);
-  }
-}
-@media (min-width: 960px) {
-  .sk-contact__channels {
-    grid-area: channels;
-    grid-template-columns: minmax(0, 1fr);
-  }
+.sk-channel:hover .sk-channel__go {
+  color: var(--charcoal);
+  transform: translateX(2px);
 }
 
 /* form card */
 .sk-contact__card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(20px, 3.6vw, 44px);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 32px);
   scroll-margin-top: calc(var(--hdr-vis) + 16px);
 }
 .sk-contact__card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 700;
+  font-size: clamp(20px, 1.8vw, 24px);
   line-height: 1.15;
   letter-spacing: normal;
   color: var(--charcoal);
@@ -6797,54 +6771,65 @@ details.sk-legal__toc .sk-legal__toc-list {
   font-family: var(--font-ui);
 }
 
-/* aside: hours / address / socials + quick answers */
-.sk-contact__aside {
-  display: grid;
-  gap: 16px;
-}
-.sk-contact__info,
-.sk-contact__help {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 6px 18px;
-}
+/* "Get in touch": address / hours / socials */
 .sk-contact__info-row {
   display: flex;
-  gap: 14px;
-  padding: 16px 0;
-}
-.sk-contact__info-row + .sk-contact__info-row {
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+.sk-contact__info-row--socials {
+  flex-direction: column;
+  gap: 0;
 }
 .sk-contact__info-ic {
   flex: none;
-  font-size: 20px;
-  color: var(--secondary);
+  font-size: 22px;
+  color: var(--red);
 }
-.sk-contact__info-title,
-.sk-contact__help-title {
+.sk-contact__info-title {
   margin: 0 0 4px;
   font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  color: var(--charcoal);
 }
 .sk-contact__info-text {
   margin: 0;
   font-size: 14px;
   font-style: normal;
   line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.sk-contact__map,
+.sk-contact__map:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
   color: var(--charcoal);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.sk-contact__map:hover {
+  color: var(--red);
+  text-decoration-color: currentColor;
+}
+.sk-contact__map .sk-ms {
+  font-size: 16px;
 }
 .sk-contact__socials {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   padding: 0;
 }
 .sk-contact__socials a,
@@ -6865,13 +6850,15 @@ details.sk-legal__toc .sk-legal__toc-list {
 .sk-contact__socials a:hover {
   background: var(--charcoal);
   border-color: var(--charcoal);
-  color: var(--cream);
+  color: var(--white);
 }
+
+/* "Quick answers" */
 .sk-contact__help {
-  padding: 18px 10px 10px;
+  padding: 20px 12px 12px;
 }
-.sk-contact__help-title {
-  margin: 0 0 6px;
+.sk-contact__help .sk-contact__box-title {
+  margin-bottom: 6px;
   padding: 0 8px;
 }
 .sk-contact__help ul {
@@ -6891,12 +6878,12 @@ details.sk-legal__toc .sk-legal__toc-list {
   text-decoration: none;
 }
 .sk-contact__help a:hover {
-  background: var(--blush);
+  background: var(--cream);
   color: var(--charcoal);
 }
 .sk-contact__help a > .sk-ms:first-child {
   font-size: 20px;
-  color: var(--secondary);
+  color: var(--charcoal);
 }
 .sk-contact__help a > span:not(.sk-ms) {
   flex: 1;
@@ -7161,7 +7148,7 @@ details.sk-legal__toc .sk-legal__toc-list {
 .sk-sale__date {
   margin: 6px 0 4px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--gold);
+  border-bottom: 1px solid var(--border-strong);
   font-family: var(--font-display);
   font-size: clamp(56px, 16vw, 76px);
   line-height: 1;
@@ -7587,7 +7574,7 @@ details.sk-legal__toc .sk-legal__toc-list {
   text-align: center;
 }
 .sk-cat-tile:hover {
-  border-color: var(--red);
+  border-color: var(--border-strong);
   color: var(--charcoal);
   box-shadow: var(--shadow);
 }
