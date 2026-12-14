@@ -1,6 +1,7 @@
 <?php
 /**
- * Delivery box: Inside Chattogram / Outside Chattogram / Cash on Delivery (Customizer → Skiff Delivery).
+ * Delivery box: nationwide shipping / branded hologram / Cash on Delivery (COD line from Customizer →
+ * Skiff Delivery). No fixed fees here: there is no shipping API, so the charge is shown at checkout.
  *
  * @package skiff
  */
@@ -12,18 +13,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 $d    = skiff_delivery_settings();
 $rows = array(
 	array(
-		'icon'  => 'location_city',
-		'title' => __( 'Inside Chattogram', 'skiff' ),
-		/* translators: %s: delivery time, e.g. "1–2 days". */
-		'text'  => sprintf( __( 'Delivered in %s', 'skiff' ), $d['inside_time'] ),
-		'price' => $d['inside_fee_label'],
+		'icon'  => 'local_shipping',
+		'title' => __( 'We ship all across Bangladesh', 'skiff' ),
+		'text'  => __( 'Delivery charges will be confirmed based on your location.', 'skiff' ),
+		'price' => '',
 	),
 	array(
-		'icon'  => 'local_shipping',
-		'title' => __( 'Outside Chattogram', 'skiff' ),
-		/* translators: %s: delivery time, e.g. "3–5 days". */
-		'text'  => sprintf( __( 'Delivered in %s', 'skiff' ), $d['outside_time'] ),
-		'price' => $d['outside_fee_label'],
+		'icon'  => 'verified',
+		'title' => __( '100% Branded', 'skiff' ),
+		'text'  => __( 'Genuine products only', 'skiff' ),
+		'price' => '',
 	),
 	array(
 		'icon'  => 'payments',

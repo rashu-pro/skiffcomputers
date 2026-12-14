@@ -35,7 +35,7 @@ function skiff_delivery_defaults() {
 		'outside_fee'  => '120',
 		'outside_time' => __( '3–5 days', 'skiff' ),
 		'payment_text' => '', // Empty = built from the enabled payment methods (skiff_payment_line()).
-		'returns_text' => __( 'Inside Chattogram orders arrive in {inside_time} ({inside_fee}), outside Chattogram in {outside_time} ({outside_fee}). Delivery is free when you buy any {free_at} items. {payment_methods} Unused items can be returned within 7 days.', 'skiff' ),
+		'returns_text' => __( 'We ship all across Bangladesh. Delivery charges are confirmed based on your location. Delivery is free when you buy any {free_at} items. {payment_methods} Unused items can be returned within 7 days.', 'skiff' ),
 		'free_at'      => '3',
 	);
 }
